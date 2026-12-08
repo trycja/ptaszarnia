@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="ebird-api" content="">
+  <title>Ptaszarnia – nauka rozpoznawania ptaków</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="rotate-hint" role="alert">Obróć urządzenie do poziomu, aby grać w Ptaszarnię.</div>
+
+  <header>
+    <h1>Ptaszarnia</h1>
+    <div id="score" hidden>Wynik: <span id="score-value">0 / 0</span></div>
+    <button id="back" type="button" hidden>Ustawienia</button>
+  </header>
+
+  <main>
+    <section id="setup">
+      <div class="columns">
+        <fieldset>
+          <legend>Lista ptaków</legend>
+          <label><input type="radio" name="list" value="all" checked> Wszystkie</label>
+          <label><input type="radio" name="list" value="wieckowice"> Więckowice (eBird)</label>
+          <label><input type="radio" name="list" value="biebrza"> Biebrza (eBird)</label>
+          <p id="list-note" class="note"></p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Typ ptaka</legend>
+          <div id="types" class="checks"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Poziom nazw</legend>
+          <label><input type="radio" name="level" value="basic" checked> Podstawowe (np. świergotek)</label>
+          <label><input type="radio" name="level" value="extended"> Rozszerzone (np. świergotek łąkowy)</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Tryb odpowiedzi</legend>
+          <label class="toggle"><input id="hard" type="checkbox"> Trudny – wpisuję nazwę sam</label>
+          <p class="note">Łatwy: cztery możliwości z tej samej rodziny.</p>
+          <label class="toggle"><input id="tree" type="checkbox"> Drzewo decyzyjne (pomoc w rozpoznaniu)</label>
+        </fieldset>
+      </div>
+
+      <fieldset class="definition">
+        <legend>Definicja ptaków</legend>
+        <div class="columns">
+          <div><h3>Pora roku</h3><div id="def-seasons" class="checks"></div></div>
+          <div>
+            <h3>Środowisko</h3>
+            <div id="def-env" class="checks"></div>
+            <div id="def-habitats" class="checks"></div>
+          </div>
+          <div><h3>Wielkość</h3><div id="def-sizes" class="checks"></div></div>
+          <div><h3>Główna charakterystyka</h3><div id="def-groups" class="checks"></div></div>
+        </div>
+      </fieldset>
+
+      <div class="start-row">
+        <button id="start" type="button" class="primary">Start</button>
+        <span id="count" role="status"></span>
+      </div>
+    </section>
+
+    <section id="game" hidden>
+      <div class="photo-panel">
+        <div id="photo-track" class="photo-track" tabindex="0" aria-label="Zdjęcia ptaka"></div>
+        <div class="photo-nav">
+          <button id="photo-prev" type="button" aria-label="Poprzednie zdjęcie">‹</button>
+          <span id="photo-info"></span>
+          <button id="photo-next" type="button" aria-label="Następne zdjęcie">›</button>
+        </div>
+        <p id="photo-credit" class="note"></p>
+      </div>
+
+      <div class="question-panel">
+        <div id="tree-panel" hidden></div>
+        <h2>Jaki to ptak?</h2>
+        <div id="answer"></div>
+        <p id="feedback" role="status"></p>
+        <button id="next" type="button" class="primary" hidden>Następny</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Dane ptaków: <a href="https://pl.wikipedia.org/wiki/Ptaki_Polski" target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0),
+    zdjęcia: Wikimedia Commons, obserwacje: eBird.
+  </footer>
+
+  <script src="birds.js"></script>
+  <script src="traits.js"></script>
+  <script src="logic.js"></script>
+  <script src="photos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
