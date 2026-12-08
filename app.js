@@ -139,6 +139,7 @@ function nextQuestion() {
   $("feedback").textContent = "";
   $("feedback").className = "";
   $("next").hidden = true;
+  $("info").hidden = true;
   showPhotos(bird);
   renderTree();
   renderAnswer();
@@ -195,8 +196,36 @@ function finish(correct, message) {
   feedback.textContent = message || (correct ? `Dobrze! ${bird.pl}` : `To: ${unit.label}${detail}`);
   if (correct && detail) feedback.textContent = `Dobrze! ${unit.label}${detail}`;
   $("next").hidden = false;
+  showInfo(bird);
   $("next").focus();
   updateScore();
+}
+
+function showInfo(bird) {
+  const panel = $("info");
+  const info = (typeof birdInfo !== "undefined" && birdInfo[bird.scientificName]) || {};
+  panel.replaceChildren();
+  const title = document.createElement("h3");
+  title.textContent = `${bird.pl} (${bird.scientificName})`;
+  panel.append(title);
+  if (info.description) {
+    const text = document.createElement("p");
+    text.textContent = info.description;
+    panel.append(text);
+  }
+  const links = document.createElement("p");
+  links.className = "note";
+  const add = (href, label) => {
+    if (!href) return;
+    const a = document.createElement("a");
+    a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = label;
+    if (links.childNodes.length) links.append(" · ");
+    links.append(a);
+  };
+  add(info.url, info.source || "Wikipedia");
+  add(info.ebirdCode && `https://ebird.org/species/${encodeURIComponent(info.ebirdCode)}`, "eBird");
+  panel.append(links);
+  panel.hidden = !info.description && !links.childNodes.length ? true : false;
 }
 
 function renderTree() {

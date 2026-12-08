@@ -44,6 +44,8 @@ button.primary { background: #3d5a99; border-color: #5a7ac0; }
 .step { display: grid; grid-template-columns: 8.5em 1fr auto; gap: 8px; align-items: center; margin: 4px 0; border-left: 3px solid transparent; padding-left: 6px; }
 .step select { padding: 4px 8px; min-width: 0; }
 .candidates { font-size: .85rem; color: var(--muted); }
+#info { border: 1px solid var(--line); border-radius: 8px; padding: 4px 12px; margin-top: 8px; background: var(--panel); font-size: .9rem; }
+#info p { margin: 6px 0; }
 
 #rotate-hint { display: none; }
 @media (orientation: portrait) and (max-width: 800px) {

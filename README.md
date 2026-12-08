@@ -22,3 +22,7 @@ Strona statyczna – uruchom dowolny serwer w katalogu, np. `npx serve .`, i otw
 ## Dane i ograniczenia
 
 Katalog (`birds.js`) pochodzi z Wikipedii (CC BY-SA 4.0), patrz szablon `bird_memory`. Cechy w `traits.js` są **przybliżone**: środowisko, siedlisko, wielkość i charakterystyka wynikają z rodziny, a pora roku ze statusu w Polsce; kolor i oczy ustawiono ręcznie tylko dla ok. 50 popularnych gatunków (dla pozostałych krok „kolor/oczy” w drzewie ich nie dopasuje).
+
+## Opisy gatunków
+
+`descriptions.js` (opis po odpowiedzi w quizie) jest wygenerowany jednorazowo przez `scripts/fetch-data.mjs`: wstęp artykułu z Wikipedii (pl, w razie braku en; CC BY-SA 4.0) oraz, jeśli podasz klucz, kody gatunków z eBird (`/product/spplist/PL` + taksonomia) używane do linków i weryfikacji `birds.js`. Uruchomienie: `node scripts/fetch-data.mjs` albo z eBird: ` $env:EBIRD_API_KEY="..."; node scripts/fetch-data.mjs ` (PowerShell). Wygenerowano bez klucza eBird; 8 gatunków (m.in. część trznadli) nie ma opisu, bo Wikipedia używa innej nazwy naukowej.
