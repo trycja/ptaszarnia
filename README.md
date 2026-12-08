@@ -17,7 +17,7 @@ Strona statyczna – uruchom dowolny serwer w katalogu, np. `npx serve .`, i otw
 
 ## eBird
 
-`worker.mjs` to proxy Cloudflare (klucz API nie trafia do przeglądarki). Wdrożenie: `npx wrangler secret put EBIRD_API_KEY`, `npx wrangler deploy`, następnie wpisz adres Workera w meta `ebird-api` w `index.html`. Ustaw `ALLOWED_ORIGINS` w `wrangler.jsonc`. Lokalizacje są w `worker.mjs`. Bez adresu lub przy błędzie używane są ptaki lęgowe i przelotne.
+`worker.mjs` to proxy Cloudflare (klucz API nie trafia do przeglądarki). Wdrożenie: `npx wrangler deploy` – worker ma tę samą nazwę (`bird-words-ebird-proxy`) co w poprzednim projekcie, więc korzysta z już ustawionego sekretu `EBIRD_API_KEY` (nowy sekret: `npx wrangler secret put EBIRD_API_KEY`). Następnie wpisz adres Workera w meta `ebird-api` w `index.html`. Ustaw `ALLOWED_ORIGINS` w `wrangler.jsonc`. Lokalizacje są w `worker.mjs`. Bez adresu lub przy błędzie używane są ptaki lęgowe i przelotne.
 
 ## Dane i ograniczenia
 

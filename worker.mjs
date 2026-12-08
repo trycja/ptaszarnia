@@ -1,5 +1,6 @@
 const locations = {
   biebrza: { latitude: 53.55, longitude: 22.72, distance: 50 },
+  krakow: { latitude: 50.0647, longitude: 19.945, distance: 30 },
   wieckowice: { latitude: 50.1325, longitude: 19.9, distance: 15 }
 };
 
